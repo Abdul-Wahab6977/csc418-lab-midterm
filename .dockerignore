@@ -1,0 +1,13 @@
+node_modules
+.git
+.github
+data
+reports
+jenkins
+test-report.json
+test-summary.txt
+.env
+Dockerfile
+compose.yaml
+Jenkinsfile
+*.md
