@@ -1,0 +1,21 @@
+name: handly
+
+services:
+  portal:
+    build: .
+    image: handly-portal:${IMAGE_TAG:-latest}
+    ports:
+      - "3000:3000"
+    volumes:
+      - handly-data:/data
+    restart: unless-stopped
+
+  test:
+    build: .
+    image: handly-portal:${IMAGE_TAG:-latest}
+    command: npm run test:ci
+    profiles: ["test"]
+
+volumes:
+  handly-data:
+    name: handly-data
