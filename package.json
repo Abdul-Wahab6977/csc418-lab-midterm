@@ -9,7 +9,8 @@
     "test:local": "node scripts/run-tests.js --no-send",
     "receiver": "node scripts/receiver.js",
     "defect": "node scripts/toggle-defect.js on",
-    "fix": "node scripts/toggle-defect.js off"
+    "fix": "node scripts/toggle-defect.js off",
+    "test:ci": "node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=/tmp/junit.xml test/portal.test.js"
   },
   "engines": {
     "node": ">=20"

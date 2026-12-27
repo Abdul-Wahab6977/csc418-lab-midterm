@@ -5,9 +5,11 @@ const express = require('express');
 const { createStore } = require('./src/store');
 
 const PORT = process.env.PORT || 3000;
+const HOST = process.env.HOST || '0.0.0.0';
 const ROOT = process.env.HANDLY_ROOT || __dirname;
 const REPORT_FILE = path.join(ROOT, 'test-report.json');
-const store = createStore(path.join(ROOT, 'data', 'submissions.json'));
+const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, 'data');
+const store = createStore(path.join(DATA_DIR, 'submissions.json'));
 
 // Git buttons only make sense on your own computer (inside the git repo).
 // On a hosting service set DISABLE_GIT_ACTIONS=1.
@@ -107,7 +109,7 @@ app.post('/api/defect', async (req, res) => {
 });
 
 if (require.main === module) {
-  app.listen(PORT, () => console.log(`Handly running at http://localhost:${PORT}`));
+    app.listen(PORT, HOST, () => console.log(`Handly running on ${HOST}:${PORT}, data in ${DATA_DIR}`));
 }
 
 module.exports = app;
